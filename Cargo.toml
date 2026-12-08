@@ -5,7 +5,6 @@ edition = "2021"
 
 description = "A server to sync podcasts with, mirroring the gpodder API. Designed for use with AntennaPod"
 license = "GPL-3.0-or-later"
-homepage = "https://github.com/bobrippling/podsync"
 repository = "https://github.com/bobrippling/podsync"
 
 [dependencies]
@@ -23,20 +22,20 @@ uuid = { version = "1.4", features = ["v4"] }
 
 # logging
 log = "0.4"
-pretty_env_logger = "0.5"
+pretty_env_logger = "0.6"
 
 # http
 cookie = "0.18"
-axum = "0.7"
-tower = { version = "0.4", features = ["util"] }
+axum = "0.8"
+tower = { version = "0.5", features = ["util"] }
 
 # sql
-sqlx = { version = "0.8", features = ["sqlite", "time"], optional = true }
+sqlx = { version = "0.9", features = ["sqlite", "time", "runtime-tokio"], optional = true }
 #sqlx-cli
 
 [features]
 default = ["rustls"]
-native-tls = ["sqlx/runtime-tokio-native-tls"]
-rustls = ["sqlx/runtime-tokio-rustls"]
+native-tls = ["sqlx/tls-native-tls"]
+rustls = ["sqlx/tls-rustls"]
 
 backend-sql = ["dep:sqlx"]

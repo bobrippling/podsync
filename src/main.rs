@@ -92,19 +92,19 @@ fn routes(podsync: Arc<PodSync>, secure: bool) -> Router {
 
     Router::new()
         .route("/", get(hello))
-        .route("/api/2/auth/:username/login.json", post(login))
-        .route("/api/2/auth/:username/logout.json", post(logout))
-        .route("/api/2/devices/:username_format", get(get_devices))
+        .route("/api/2/auth/{username}/login.json", post(login))
+        .route("/api/2/auth/{username}/logout.json", post(logout))
+        .route("/api/2/devices/{username_format}", get(get_devices))
         .route(
-            "/api/2/devices/:username/:device_format",
+            "/api/2/devices/{username}/{device_format}",
             post(update_device),
         )
         .route(
-            "/api/2/subscriptions/:username/:device_format",
+            "/api/2/subscriptions/{username}/{device_format}",
             get(get_subscriptions).post(update_subscriptions),
         )
         .route(
-            "/api/2/episodes/:username_format",
+            "/api/2/episodes/{username_format}",
             get(get_episodes).post(update_episodes),
         )
         .layer(middleware::from_fn(log_middleware))
