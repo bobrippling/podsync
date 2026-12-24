@@ -1,0 +1,134 @@
+=encoding utf-8
+
+=head1 NAME
+
+podsync - HTTP server for syncing podcast app state
+
+=head1 SYNOPSIS
+
+podsync [OPTIONS]
+
+=head1 DESCRIPTION
+
+B<podsync> is a HTTP server that mirrors just enough of the gpodder API
+to support AntennaPod. It allows AntennaPod clients to synchronize
+subscriptions, device state, and played/queued episode status across
+devices.
+
+Client authentication is via HTTP Basic Auth. The gpodder B<sessionid>
+cookie is used for session persistence.
+
+B<podsync> supports two storage backends:
+
+=over
+
+=item B<File Backend> (default)
+
+Each user has a directory F<DATA_DIR>/users/<username>/ containing
+F<creds.txt>. The file is a list of B<key: value> pairs. At minimum
+it must contain a B<pwhash> entry, which is the SHA-256 digest of the
+user's password. A B<session_id> entry is added automatically by
+B<podsync> on login.
+
+Example F<creds.txt>:
+
+    pwhash: 2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824
+
+There is no provided utility to create these files for the file backend;
+create the user directory and F<creds.txt> manually.
+
+=item B<SQL Backend>
+
+A more scalable SQL backend is used when B<podsync> is built with C<--feature
+backend-sql>. The SQLite database is called F<pod.sql> and located in
+the F<DATA_DIR> directory.
+
+Use B<scripts/add-user.sh> I<username> to add a user. This has to be
+called from the F<DATA_DIR>.
+
+=back
+
+=head1 OPTIONS
+
+=over 4
+
+=item  B<--address>, B<-a> I<ADDRESS>
+
+The address podsync should listen on. Defaults to the IPv4 loopback
+address B<127.0.0.1>.
+
+=item B<--data-dir>, B<-d> I<DATA_DIR>
+
+The location of the data directory. Defaults to the current working
+directory or F</var/lib/podsync> on Debian. Used as the root for the
+file backend and for the SQLite database file B<pod.sql> in SQL mode.
+
+=begin comment
+
+=item B<--port>, B<-p> I<PORT>
+
+The port podsync listens on. Defaults to B<80>.
+
+=end comment
+
+=item B<--secure>, B<-s>
+
+Clients are expected to connect over HTTPS. The sessionid cookie is
+sent as a secure cookie.
+
+=item B<--version>, B<-v>
+
+Print the podsync version and exit.
+
+=back
+
+=head1 EXAMPLES
+
+Run on the default address and port, storing data in the current directory:
+
+    podsync
+
+Listen on all interfaces, port 8080, with secure cookies and a custom data
+directory:
+
+    podsync -a 0.0.0.0 -s -d /var/lib/podsync
+
+=head1 FILES
+
+=over 4
+
+=item F<DATA_DIR>/users/F<USER>/creds.txt
+
+File backend user credentials (pwhash, session_id).
+
+=item F<DATA_DIR>/pod.sql
+
+SQLite database used by the SQL backend.
+
+=item B<scripts/add-user.sh>
+
+Helper to add a user to the SQL backend database.
+
+=back
+
+=head1 ENVIRONMENT
+
+=over 4
+
+=item B<RUST_LOG>
+
+Controls logging verbosity, following the B<env_logger> convention.
+Example: B<RUST_LOG=podsync=info>
+
+=back
+
+=head1 SEE ALSO
+
+The gpodder API reference:
+https://github.com/gpodder/mygpo/doc/api/reference
+
+=head1 AUTHOR
+
+Rob Pilling <robpilling@gmail.com>.
+
+Manpage by Mark Lawrence <mark@rekudos.net>
