@@ -79,6 +79,8 @@ async fn main() {
         .await
         .expect("couldn't bind");
 
+    info!("listening on {}", addr);
+
     axum::serve(
         listener,
         app.into_make_service_with_connect_info::<SocketAddr>(),
