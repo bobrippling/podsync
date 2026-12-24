@@ -1,0 +1,14 @@
+# Default values for podsync(1)
+#
+# The  address podsync should listen on.
+ADDRESS = 127.0.0.1
+
+# The location of the data directory where user data and authentication sits
+DATA_DIR = /var/lib/podsync
+
+# Use "--secure" when clients connect over HTTPS (i.e. you use a TLS
+# proxy al-la Caddy or Nginx in front of podsync).
+SECURE  = --secure
+
+# Logging
+RUST_LOG=podsync=info
