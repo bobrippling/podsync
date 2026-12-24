@@ -40,15 +40,16 @@ podsync doesn't cover the [full gpodder API], just enough to get AntennaPod to w
 
 # Logging
 
-podsync uses the `RUST_LOG` environment variable for logging. To generate logs similar to a webserver:
+podsync uses the `RUST_LOG` environment variable for logging:
 ```sh
+# general info, including a webserver-style request log:
 export RUST_LOG=podsync=info
 
 # or for debugging:
 export RUST_LOG=podsync=trace
 
-# for warp/endpoint output:
-export RUST_LOG=podsync=info,warp=info
+# just the webserver-style request log/endpoint output:
+export RUST_LOG=podsync::http=info
 ```
 
 See the [log crate] for more details
