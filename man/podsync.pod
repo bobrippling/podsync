@@ -10,13 +10,12 @@ podsync [OPTIONS]
 
 =head1 DESCRIPTION
 
-B<podsync> is a HTTP server that mirrors just enough of the gpodder API
-to support AntennaPod. It allows AntennaPod clients to synchronize
-subscriptions, device state, and played/queued episode status across
-devices.
+B<podsync> is a HTTP server that mirrors just enough of the gpodder API to
+support AntennaPod. It allows AntennaPod clients to synchronize subscriptions,
+device state, and played/queued episode status across devices.
 
-Client authentication is via HTTP Basic Auth. The gpodder B<sessionid>
-cookie is used for session persistence.
+Client authentication is via HTTP Basic Auth. The gpodder B<sessionid> cookie
+is used for session persistence.
 
 B<podsync> supports two storage backends:
 
@@ -25,26 +24,25 @@ B<podsync> supports two storage backends:
 =item B<File Backend> (default)
 
 Each user has a directory F<DATA_DIR>/users/<username>/ containing
-F<creds.txt>. The file is a list of B<key: value> pairs. At minimum
-it must contain a B<pwhash> entry, which is the SHA-256 digest of the
-user's password. A B<session_id> entry is added automatically by
-B<podsync> on login.
+F<creds.txt>. The file is a list of B<key: value> pairs. At minimum it must
+contain a B<pwhash> entry, which is the SHA-256 digest of the user's password.
+A B<session_id> entry is added automatically by B<podsync> on login.
 
 Example F<creds.txt>:
 
     pwhash: 2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824
 
-There is no provided utility to create these files for the file backend;
-create the user directory and F<creds.txt> manually.
+There is no provided utility to create these files for the file backend; create
+the user directory and F<creds.txt> manually.
 
 =item B<SQL Backend>
 
 A more scalable SQL backend is used when B<podsync> is built with C<--feature
-backend-sql>. The SQLite database is called F<pod.sql> and located in
-the F<DATA_DIR> directory.
+backend-sql>. The SQLite database is called F<pod.sql> and located in the
+F<DATA_DIR> directory.
 
-Use B<scripts/add-user.sh> I<username> to add a user. This has to be
-called from the F<DATA_DIR>.
+Use B<scripts/add-user.sh> I<username> to add a user. This has to be called
+from the F<DATA_DIR>.
 
 =back
 
@@ -54,14 +52,14 @@ called from the F<DATA_DIR>.
 
 =item  B<--address>, B<-a> I<ADDRESS>
 
-The address podsync should listen on. Defaults to the IPv4 loopback
-address B<127.0.0.1>.
+The address podsync should listen on. Defaults to the IPv4 loopback address
+B<127.0.0.1>.
 
 =item B<--data-dir>, B<-d> I<DATA_DIR>
 
-The location of the data directory. Defaults to the current working
-directory or F</var/lib/podsync> on Debian. Used as the root for the
-file backend and for the SQLite database file B<pod.sql> in SQL mode.
+The location of the data directory. Defaults to the current working directory
+or F</var/lib/podsync> on Debian. Used as the root for the file backend and for
+the SQLite database file B<pod.sql> in SQL mode.
 
 =begin comment
 
@@ -73,8 +71,8 @@ The port podsync listens on. Defaults to B<80>.
 
 =item B<--secure>, B<-s>
 
-Clients are expected to connect over HTTPS. The sessionid cookie is
-sent as a secure cookie.
+Clients are expected to connect over HTTPS. The sessionid cookie is sent as a
+secure cookie.
 
 =item B<--version>, B<-v>
 
@@ -84,11 +82,12 @@ Print the podsync version and exit.
 
 =head1 EXAMPLES
 
-Run on the default address and port, storing data in the current directory:
+Run on the default address (127.0.0.1) and port (80), storing data in
+the current directory:
 
     podsync
 
-Listen on all interfaces, port 8080, with secure cookies and a custom data
+Listen on all interfaces (on port 80) with secure cookies and a custom data
 directory:
 
     podsync -a 0.0.0.0 -s -d /var/lib/podsync
@@ -117,18 +116,18 @@ Helper to add a user to the SQL backend database.
 
 =item B<RUST_LOG>
 
-Controls logging verbosity, following the B<env_logger> convention.
-Example: B<RUST_LOG=podsync=info>
+Controls logging verbosity, following the B<env_logger> convention. Example:
+B<RUST_LOG=podsync=info>
 
 =back
 
 =head1 SEE ALSO
 
-The gpodder API reference:
-https://github.com/gpodder/mygpo/doc/api/reference
+The gpodder API reference: https://github.com/gpodder/mygpo/doc/api/reference
 
 =head1 AUTHOR
 
 Rob Pilling <robpilling@gmail.com>.
 
 Manpage by Mark Lawrence <mark@rekudos.net>
+
