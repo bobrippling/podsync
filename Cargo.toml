@@ -39,3 +39,45 @@ native-tls = ["sqlx/tls-native-tls"]
 rustls = ["sqlx/tls-rustls"]
 
 backend-sql = ["dep:sqlx"]
+
+[package.metadata.deb]
+maintainer = "Mark Lawrence <mark@rekudos.net>"
+maintainer-scripts = "contrib/cargo-deb"
+copyright = "2023-2026 Rob Pilling <robpilling@gmail.com>"
+extended-description = """
+    A HTTP server for syncing podcast app state, mirroring \
+    the [gpodder API]. Designed for use with [AntennaPod]'s \
+    sync service.\
+    """
+depends = "$auto"
+revision = "1"
+section = "utils"
+priority = "optional"
+systemd-units = { enable = true }
+assets = [
+    [
+        "target/release/podsync",
+        "/usr/sbin/",
+        "755"
+    ],
+    [
+        "contrib/cargo-deb/default",
+        "/etc/default/podsync",
+        "644"
+    ],
+    [
+        "man/podsync.1.gz",
+        "/usr/share/man/man1/",
+        "700"
+    ],
+    [
+        "/dev/null",
+        "/var/lib/podsync/.installed",
+        "750"
+    ],
+    [
+        "README.md",
+        "/usr/share/doc/podsync/README",
+        "644"
+    ],
+]

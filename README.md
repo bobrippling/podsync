@@ -81,3 +81,15 @@ git commit -m 'Update sqlx snapshot' sqlx-data.json
 ## Docker
 
 An unofficial [Docker image exists](https://github.com/OpenByteDev/podsync-docker), maintained by OpenByteDev
+
+## Debian
+
+You can build a local Debian package using
+[cargo-deb](https://github.com/kornelski/cargo-deb):
+
+```sh
+rustup update
+cargo install cargo-deb
+cargo deb
+sudo dpkg -i target/debian/podsync*.deb
+```
